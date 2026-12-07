@@ -149,3 +149,11 @@ html.fxcur,html.fxcur *{cursor:none!important}
 .nofx .cd,.nofx .cr,.nofx .sp,.nofx .rp{display:none}
 .sw[aria-pressed="false"]{opacity:.4}
 .pc2{transition:transform .15s,box-shadow .25s}.pc2:hover{will-change:transform}
+
+.fl{list-style:none;margin:8px 0 0 14px;padding:0}
+.fl li{position:relative;display:block;padding:2px 0 18px 22px;border-left:2px solid var(--ink)}
+.fl li:last-child{padding-bottom:0}
+.fl li b{position:absolute;left:-15px;top:0;width:28px;height:28px;border:2px solid var(--ink);background:var(--hl);color:var(--hlt);font:700 13px/24px var(--mono);text-align:center}
+.fl strong{display:block;font:800 17px/1.25 var(--serif);margin-top:2px}
+.fl span{display:block;font-size:14.5px;color:var(--mut);line-height:1.5}
+.gm a{display:block;cursor:zoom-in}
