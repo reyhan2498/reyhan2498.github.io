@@ -21,7 +21,6 @@ $("#qc").onclick=function(e){var b=e.target.closest("button");if(b)run(b.dataset
 function tg(){var d=R.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=d==="dark"?"light":"dark";R.setAttribute("data-theme",n);try{localStorage.setItem("th",n)}catch(e){}}
 try{var s=localStorage.getItem("th");if(s)R.setAttribute("data-theme",s)}catch(e){}
 $("#th").onclick=tg;
-$("#cp").onclick=function(){var b=this;try{navigator.clipboard.writeText("reyhan2498@gmail.com")}catch(e){}b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy email"},1500)};
 var lc=0;$("#logo").onclick=function(){if(++lc>=5){lc=0;pr("🎉 you found the logo trick. [add a reward]");location.hash="#about"}};
 addEventListener("scroll",function(){var h=R.scrollHeight-innerHeight;$("#bar").style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
@@ -127,3 +126,20 @@ document.addEventListener("pointermove",function(e){if(!seen&&e.pointerType!=="t
 document.addEventListener("keydown",function(e){if(e.key==="Escape")cm();if($("#mo").classList.contains("open")&&e.target.tagName!=="INPUT"){if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)}});
 C.projects=PJ.map(function(p,i){return (i+1)+". "+p.t+" — "+p.cl}).join("\n");
 document.querySelectorAll(".rv:not(.in)").forEach(function(el){io.observe(el)});
+/* ---- hero: typing role line, rippling name, spotlight, polaroid parallax, copy-email ---- */
+var hxEl=document.getElementById("hx"),hxRot=document.getElementById("hxRot"),hxW=["full-stack apps","Power Platform flows","AI triage tools","things from spare parts"],hxI=0,hxC=0,hxD=false,hxRaf=0;
+function hxTick(){var w=hxW[hxI];if(RMq){hxRot.textContent=w;hxI=(hxI+1)%hxW.length;setTimeout(hxTick,3200);return}
+hxRot.textContent=w.slice(0,hxC);if(!hxD&&hxC===w.length){hxD=true;setTimeout(hxTick,1600);return}if(hxD&&hxC===0){hxD=false;hxI=(hxI+1)%hxW.length}hxC+=hxD?-1:1;setTimeout(hxTick,hxD?32:68)}
+hxTick();
+document.querySelectorAll("#hx .nm-l").forEach(function(s){s.innerHTML=s.textContent.split("").map(function(c){return '<span class="ch">'+c+'</span>'}).join("")});
+var hxCh=[].slice.call(document.querySelectorAll("#hx .ch")),hxPol=hxEl.querySelector(".pol");
+function hxReset(){hxEl.style.setProperty("--mx","-900px");hxEl.style.setProperty("--my","-900px");hxCh.forEach(function(c){c.style.transform="";c.style.color=""});hxPol.style.transform=""}
+hxEl.addEventListener("pointermove",function(e){if(!FX||e.pointerType==="touch")return;var x=e.clientX,y=e.clientY,r=hxEl.getBoundingClientRect();hxEl.style.setProperty("--mx",(x-r.left)+"px");hxEl.style.setProperty("--my",(y-r.top)+"px");if(hxRaf)return;
+hxRaf=requestAnimationFrame(function(){hxRaf=0;hxCh.forEach(function(c){var b=c.getBoundingClientRect(),d=Math.hypot(b.left+b.width/2-x,b.top+b.height/2-y),k=Math.max(0,1-d/130);c.style.transform=k?"translateY("+(-k*20)+"px)":"";c.style.color=k>.55?"var(--red)":""});
+var nx=(x-r.left-r.width/2)/r.width,ny=(y-r.top-r.height/2)/r.height;hxPol.style.transform="rotate("+(3+nx*8)+"deg) translate("+(nx*-12)+"px,"+(ny*-12)+"px)"})});
+hxEl.addEventListener("pointerleave",hxReset);
+function hxCopy(b,lbl,a,c){var done=function(){b.classList.add("done");if(lbl)lbl.textContent=c;else b.setAttribute("data-tip","Copied!");setTimeout(function(){b.classList.remove("done");if(lbl)lbl.textContent=a;else b.setAttribute("data-tip","Copy email")},1700)};
+function fb(){var t=document.createElement("textarea");t.value="reyhan2498@gmail.com";t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();done()}
+try{navigator.clipboard.writeText("reyhan2498@gmail.com").then(done,fb)}catch(e){fb()}}
+document.getElementById("hxCopy").onclick=function(){hxCopy(this,null)};
+document.getElementById("cp").onclick=function(){hxCopy(this,this.querySelector("span"),"Copy email","Copied ✓")};
